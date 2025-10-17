@@ -1,20 +1,27 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using OrderSystem.Models;
+using OrderSystem.Services;
 
 namespace OrderSystem.Controllers;
 
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
-
-    public HomeController(ILogger<HomeController> logger)
+    private readonly ITimeService _timeService;
+    
+    public HomeController(ILogger<HomeController> logger, ITimeService timeService)
     {
         _logger = logger;
+        _timeService = timeService;
     }
-
+    
     public IActionResult Index()
     {
+        string currentTime = _timeService.GetCurrentTime();
+        
+        ViewData["CurrentTime"] = currentTime;
+
         return View();
     }
 
